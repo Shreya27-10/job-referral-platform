@@ -1,0 +1,22 @@
+package com.shreya.job_referral_platform.service;
+
+import com.shreya.job_referral_platform.entity.User;
+import com.shreya.job_referral_platform.repository.UserRepository;
+import org.springframework.stereotype.Service;
+
+@Service
+public class UserService {
+
+    private final UserRepository userRepository;
+    public UserService(UserRepository userRepository){
+        this.userRepository = userRepository;
+    }
+
+    public User registerUser(User user){
+        if(userRepository.existsByEmail(user.getEmail())){
+            throw new RuntimeException("Email already registered");
+
+        }
+        return userRepository.save(user);
+    }
+}
