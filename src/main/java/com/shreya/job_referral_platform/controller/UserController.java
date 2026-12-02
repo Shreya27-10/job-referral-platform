@@ -4,6 +4,7 @@ import com.shreya.job_referral_platform.dto.LoginRequest;
 import com.shreya.job_referral_platform.dto.UserResponse;
 import com.shreya.job_referral_platform.entity.User;
 import com.shreya.job_referral_platform.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -17,7 +18,7 @@ public class UserController {
     }
 
     @PostMapping("/register")
-    public UserResponse register(@RequestBody User user){
+    public UserResponse register(@Valid @RequestBody User user){
         return new UserResponse(userService.registerUser(user));
     }
 
