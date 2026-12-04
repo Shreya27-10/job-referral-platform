@@ -34,4 +34,11 @@ public class JobController {
 
     }
 
+    @PutMapping("/{id}")
+    public JobResponse updateJob(@PathVariable Long id,
+                                 @Valid @RequestBody Job job,
+                                 @RequestParam Long employeeId) {
+        return new JobResponse(jobService.updateJob(id, job, employeeId));
+    }
+
 }

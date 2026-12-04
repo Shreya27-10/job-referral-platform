@@ -3,6 +3,7 @@ package com.shreya.job_referral_platform.service;
 import com.shreya.job_referral_platform.dto.UserResponse;
 import com.shreya.job_referral_platform.entity.*;
 import com.shreya.job_referral_platform.exception.AccessDeniedException;
+import com.shreya.job_referral_platform.exception.JobNotFoundException;
 import com.shreya.job_referral_platform.exception.UserNotFoundException;
 import com.shreya.job_referral_platform.repository.JobRepository;
 import com.shreya.job_referral_platform.repository.UserRepository;
@@ -44,4 +45,25 @@ public class JobService {
         return jobRepository.findAll();
 
     }
+
+    public Job updateJob(Long jobId, Job updatedJob, Long employeeId) {
+        Job job = jobRepository.findById(jobId)
+                .orElseThrow(()-> new JobNotFoundException("Job not found"));
+
+        if(!job.getPostedBy().getId().equals(employeeId)) {
+            throw new AccessDeniedException("You can edit only your own jobs");
+
+        }
+
+        job.setCompanyName(updatedJob.getCompanyName());
+        job.setJobTitle(updatedJob.getJobTitle());
+        job.setLocation(updatedJob.getLocation());
+        job.setExperienceRequired(updatedJob.getExperienceRequired());
+        job.setDescription(updatedJob.getDescription());
+
+        return jobRepository.save(job);
+    }
+
+
+
 }
