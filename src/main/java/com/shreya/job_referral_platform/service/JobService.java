@@ -64,6 +64,18 @@ public class JobService {
         return jobRepository.save(job);
     }
 
+    public void deleteJob(Long jobId, Long employeeId) {
+        Job job = jobRepository.findById(jobId)
+                .orElseThrow(()->new JobNotFoundException("Job not found"));
+
+        if(!job.getPostedBy().getId().equals(employeeId)) {
+            throw new AccessDeniedException("You can delete only your own jobs");
+
+        }
+        jobRepository.delete(job);
+
+    }
+
 
 
 }

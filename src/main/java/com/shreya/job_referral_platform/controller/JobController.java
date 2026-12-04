@@ -4,10 +4,10 @@ import com.shreya.job_referral_platform.dto.JobResponse;
 import com.shreya.job_referral_platform.entity.Job;
 import com.shreya.job_referral_platform.service.JobService;
 import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
+import java.util.*;
 
 @RestController
 @RequestMapping("/api/jobs")
@@ -41,4 +41,11 @@ public class JobController {
         return new JobResponse(jobService.updateJob(id, job, employeeId));
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Map<String, String>> deleteJob(@PathVariable Long id,
+                                                         @RequestParam Long employeeId) {
+        jobService.deleteJob(id, employeeId);
+        return ResponseEntity.ok(Map.of("message", "Job deleted successfully"));
+
+    }
 }
