@@ -8,6 +8,8 @@ import com.shreya.job_referral_platform.repository.JobRepository;
 import com.shreya.job_referral_platform.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class JobService {
 
@@ -29,5 +31,17 @@ public class JobService {
 
         job.setPostedBy(employee);
         return jobRepository.save(job);
+    }
+
+    public List<Job> getJobs(String company, String title) {
+        if(company != null && !company.isBlank()) {
+            return jobRepository.findByCompanyNameContainingIgnoreCase(company);
+        }
+
+        if(title != null && !title.isBlank()) {
+            return jobRepository.findByJobTitleContainingIgnoreCase(title);
+        }
+        return jobRepository.findAll();
+
     }
 }

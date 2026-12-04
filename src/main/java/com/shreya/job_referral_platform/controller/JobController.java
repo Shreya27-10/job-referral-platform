@@ -6,6 +6,8 @@ import com.shreya.job_referral_platform.service.JobService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 
 @RestController
 @RequestMapping("/api/jobs")
@@ -20,6 +22,16 @@ public class JobController {
     @PostMapping
     public JobResponse createJob(@Valid @RequestBody Job job, @RequestParam Long employeeId) {
         return new JobResponse(jobService.createJob(job, employeeId));
+    }
+
+    @GetMapping
+    public List<JobResponse> getJobs(@RequestParam(required=false)String company,
+                                     @RequestParam(required = false) String title) {
+        return jobService.getJobs(company, title)
+                .stream()
+                .map(JobResponse::new)
+                .toList();
+
     }
 
 }
