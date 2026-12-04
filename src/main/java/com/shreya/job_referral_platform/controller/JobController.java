@@ -1,5 +1,6 @@
 package com.shreya.job_referral_platform.controller;
 
+import com.shreya.job_referral_platform.dto.JobResponse;
 import com.shreya.job_referral_platform.entity.Job;
 import com.shreya.job_referral_platform.service.JobService;
 import jakarta.validation.Valid;
@@ -17,8 +18,8 @@ public class JobController {
     }
 
     @PostMapping
-    public Job createjob(@Valid @RequestBody Job job, @RequestParam Long employeeId) {
-        return jobService.createJob(job, employeeId);
+    public JobResponse createJob(@Valid @RequestBody Job job, @RequestParam Long employeeId) {
+        return new JobResponse(jobService.createJob(job, employeeId));
     }
 
 }
