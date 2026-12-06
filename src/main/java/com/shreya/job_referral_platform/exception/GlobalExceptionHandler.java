@@ -52,6 +52,10 @@ public class GlobalExceptionHandler {
     }
 
 
-
+    @ExceptionHandler(DuplicateApplicationException.class)
+    public ResponseEntity<Map<String, String>> handleDuplicateApplication(DuplicateApplicationException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(Map.of("message", ex.getMessage()));
+    }
 
 }
