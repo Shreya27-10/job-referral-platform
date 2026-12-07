@@ -8,6 +8,8 @@ import com.shreya.job_referral_platform.repository.JobRepository;
 import com.shreya.job_referral_platform.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class JobApplicationService {
 
@@ -46,5 +48,16 @@ public class JobApplicationService {
         application.setStatus(ApplicationStatus.PENDING);
 
         return applicationRepository.save(application);
+    }
+
+    public List<JobApplication> getApplicationsForJob(Long jobId, Long employeeId) {
+        Job job = jobRepository.findById(jobId)
+                .orElseThrow(() -> new JobNotFoundException("Job not found"));
+
+        if (!job.getPostedBy().getId().equals(employeeId)) {
+            throw new AccessDeniedException("You can view applications only for your own jobs");
+        }
+
+        return applicationRepository.findByJobId(jobId);
     }
 }

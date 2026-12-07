@@ -1,5 +1,6 @@
 package com.shreya.job_referral_platform.controller;
 
+import com.shreya.job_referral_platform.dto.ApplicationResponse;
 import com.shreya.job_referral_platform.dto.ApplyRequest;
 import com.shreya.job_referral_platform.entity.JobApplication;
 import com.shreya.job_referral_platform.service.JobApplicationService;
@@ -7,7 +8,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Map;
+import java.util.*;
 
 @RestController
 @RequestMapping("/api/applications")
@@ -28,5 +29,14 @@ public class JobApplicationController {
                 "message", "Applied successfully",
                 "applicationId", saved.getId(),
                 "status", saved.getStatus()));
+    }
+
+    @GetMapping("/job/{jobId}")
+    public List<ApplicationResponse> getApplicationsForJob(@PathVariable Long jobId,
+                                                           @RequestParam Long employeeId) {
+        return applicationService.getApplicationsForJob(jobId, employeeId)
+                .stream()
+                .map(ApplicationResponse::new)
+                .toList();
     }
 }
