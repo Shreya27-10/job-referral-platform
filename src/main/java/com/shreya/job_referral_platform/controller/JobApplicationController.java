@@ -2,6 +2,7 @@ package com.shreya.job_referral_platform.controller;
 
 import com.shreya.job_referral_platform.dto.ApplicationResponse;
 import com.shreya.job_referral_platform.dto.ApplyRequest;
+import com.shreya.job_referral_platform.entity.ApplicationStatus;
 import com.shreya.job_referral_platform.entity.JobApplication;
 import com.shreya.job_referral_platform.service.JobApplicationService;
 import jakarta.validation.Valid;
@@ -39,4 +40,13 @@ public class JobApplicationController {
                 .map(ApplicationResponse::new)
                 .toList();
     }
+
+    @PutMapping("/{applicationId}/status")
+    public ApplicationResponse updateStatus(@PathVariable Long applicationId,
+                                            @RequestParam Long employeeId,
+                                            @RequestParam ApplicationStatus status) {
+        return new ApplicationResponse(
+                applicationService.updateStatus(applicationId, employeeId, status));
+    }
+
 }

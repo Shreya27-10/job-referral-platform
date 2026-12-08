@@ -60,4 +60,16 @@ public class JobApplicationService {
 
         return applicationRepository.findByJobId(jobId);
     }
+
+    public JobApplication updateStatus(Long applicationId, Long employeeId, ApplicationStatus newStatus) {
+        JobApplication application = applicationRepository.findById(applicationId)
+                .orElseThrow(() -> new ApplicationNotFoundException("Application not found"));
+
+        if (!application.getJob().getPostedBy().getId().equals(employeeId)) {
+            throw new AccessDeniedException("You can update applications only for your own jobs");
+        }
+
+        application.setStatus(newStatus);
+        return applicationRepository.save(application);
+    }
 }
