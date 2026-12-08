@@ -49,4 +49,12 @@ public class JobApplicationController {
                 applicationService.updateStatus(applicationId, employeeId, status));
     }
 
+    @GetMapping("/my")
+    public List<ApplicationResponse> getMyApplications(@RequestParam Long seekerId) {
+        return applicationService.getApplicationsForSeeker(seekerId)
+                .stream()
+                .map(ApplicationResponse::new)
+                .toList();
+    }
+
 }

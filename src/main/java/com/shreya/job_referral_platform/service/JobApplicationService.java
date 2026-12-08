@@ -72,4 +72,16 @@ public class JobApplicationService {
         application.setStatus(newStatus);
         return applicationRepository.save(application);
     }
+
+    public List<JobApplication> getApplicationsForSeeker(Long seekerId) {
+        User seeker = userRepository.findById(seekerId)
+                .orElseThrow(() -> new UserNotFoundException("Seeker not found"));
+
+        if (seeker.getRole() != Role.SEEKER) {
+            throw new AccessDeniedException("Only seekers have applications");
+        }
+
+        return applicationRepository.findBySeekerId(seekerId);
+    }
+
 }
