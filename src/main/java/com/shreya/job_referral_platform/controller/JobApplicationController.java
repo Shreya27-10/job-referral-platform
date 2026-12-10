@@ -7,6 +7,7 @@ import com.shreya.job_referral_platform.entity.JobApplication;
 import com.shreya.job_referral_platform.service.JobApplicationService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
@@ -23,7 +24,7 @@ public class JobApplicationController {
 
     @PostMapping
     public ResponseEntity<Map<String, Object>> apply(@RequestParam Long jobId,
-                                                     @RequestParam Long seekerId,
+                                                     @AuthenticationPrincipal Long seekerId,
                                                      @Valid @RequestBody ApplyRequest request) {
         JobApplication saved = applicationService.apply(jobId, seekerId, request);
         return ResponseEntity.ok(Map.of(
