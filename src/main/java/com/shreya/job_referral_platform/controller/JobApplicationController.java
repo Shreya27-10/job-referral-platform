@@ -35,7 +35,7 @@ public class JobApplicationController {
 
     @GetMapping("/job/{jobId}")
     public List<ApplicationResponse> getApplicationsForJob(@PathVariable Long jobId,
-                                                           @RequestParam Long employeeId) {
+                                                           @AuthenticationPrincipal Long employeeId) {
         return applicationService.getApplicationsForJob(jobId, employeeId)
                 .stream()
                 .map(ApplicationResponse::new)
@@ -44,14 +44,14 @@ public class JobApplicationController {
 
     @PutMapping("/{applicationId}/status")
     public ApplicationResponse updateStatus(@PathVariable Long applicationId,
-                                            @RequestParam Long employeeId,
+                                            @AuthenticationPrincipal Long employeeId,
                                             @RequestParam ApplicationStatus status) {
         return new ApplicationResponse(
                 applicationService.updateStatus(applicationId, employeeId, status));
     }
 
     @GetMapping("/my")
-    public List<ApplicationResponse> getMyApplications(@RequestParam Long seekerId) {
+    public List<ApplicationResponse> getMyApplications(@AuthenticationPrincipal Long seekerId) {
         return applicationService.getApplicationsForSeeker(seekerId)
                 .stream()
                 .map(ApplicationResponse::new)
