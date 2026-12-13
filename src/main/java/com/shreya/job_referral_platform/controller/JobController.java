@@ -5,6 +5,7 @@ import com.shreya.job_referral_platform.entity.Job;
 import com.shreya.job_referral_platform.service.JobService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
@@ -20,7 +21,7 @@ public class JobController {
     }
 
     @PostMapping
-    public JobResponse createJob(@Valid @RequestBody Job job, @RequestParam Long employeeId) {
+    public JobResponse createJob(@Valid @RequestBody Job job, @AuthenticationPrincipal Long employeeId) {
         return new JobResponse(jobService.createJob(job, employeeId));
     }
 
@@ -37,13 +38,13 @@ public class JobController {
     @PutMapping("/{id}")
     public JobResponse updateJob(@PathVariable Long id,
                                  @Valid @RequestBody Job job,
-                                 @RequestParam Long employeeId) {
+                                 @AuthenticationPrincipal Long employeeId) {
         return new JobResponse(jobService.updateJob(id, job, employeeId));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Map<String, String>> deleteJob(@PathVariable Long id,
-                                                         @RequestParam Long employeeId) {
+                                                         @AuthenticationPrincipal Long employeeId) {
         jobService.deleteJob(id, employeeId);
         return ResponseEntity.ok(Map.of("message", "Job deleted successfully"));
 
